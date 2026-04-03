@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharad Patel — CS & Cybersecurity Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#faf6ef;
+  --cream2:#f3ede2;
+  --cream3:#ede4d5;
+  --cream4:#e4d9c8;
+  --blue:#2a6db5;
+  --blue2:#1a56a0;
+  --blue3:#0d3d7a;
+  --sky:#5b9fd6;
+  --sky2:#8dbfe8;
+  --sky3:#c4dff5;
+  --sky4:#e8f4fc;
+  --white:#fffdf8;
+  --text:#1a1208;
+  --text2:#3d3320;
+  --text3:#7a6e5a;
+  --text4:#b0a48e;
+  --border:rgba(42,109,181,0.12);
+  --border2:rgba(42,109,181,0.07);
+  --borderc:rgba(26,18,8,0.08);
+  --gold:#b8892a;
+  --gold2:#d4a84b;
+  --green:#2a7a4a;
+  --amber:#c47a1a;
+  --sf:'DM Sans',-apple-system,sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono',monospace;
+  --shadow:0 2px 20px rgba(42,109,181,0.08);
+  --shadow2:0 8px 40px rgba(42,109,181,0.13);
+  --shadow3:0 1px 4px rgba(26,18,8,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:var(--sf);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;background:rgba(250,246,239,0.88);backdrop-filter:saturate(150%) blur(18px);-webkit-backdrop-filter:saturate(150%) blur(18px);border-bottom:1px solid var(--border);}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-monogram{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue) 0%,var(--sky) 100%);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:600;color:var(--white);letter-spacing:.02em;}
+.nav-name{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--text);letter-spacing:.01em;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{font-size:13px;color:var(--text3);text-decoration:none;font-weight:400;transition:color .2s;letter-spacing:.01em;}
+.nav-links a:hover{color:var(--blue);}
+.nav-cta{font-size:13px;color:var(--blue);text-decoration:none;font-weight:500;border:1px solid var(--border);padding:6px 16px;border-radius:100px;transition:all .2s;background:var(--sky4);}
+.nav-cta:hover{background:var(--sky3);border-color:var(--sky2);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3rem 5rem;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,var(--cream) 0%,var(--sky4) 50%,var(--cream2) 100%);}
+.hero-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.hero-circle1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(91,159,214,0.12) 0%,transparent 70%);top:-200px;right:-150px;}
+.hero-circle2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(42,109,181,0.07) 0%,transparent 70%);bottom:-100px;left:-100px;}
+.hero-lines{position:absolute;inset:0;background-image:linear-gradient(var(--border2) 1px,transparent 1px),linear-gradient(90deg,var(--border2) 1px,transparent 1px);background-size:60px 60px;}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:center;position:relative;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:var(--sky4);border:1px solid var(--border);border-radius:100px;padding:5px 15px;margin-bottom:1.5rem;}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.75);}}
+.hero-name{font-family:var(--serif);font-size:clamp(48px,8vw,86px);font-weight:700;letter-spacing:-0.02em;line-height:.98;color:var(--text);margin-bottom:.4rem;}
+.hero-name em{color:var(--blue);font-style:italic;}
+.hero-role{font-size:clamp(16px,2vw,20px);font-weight:400;color:var(--text3);letter-spacing:.01em;margin-bottom:1.75rem;font-family:var(--serif);font-style:italic;}
+.hero-desc{font-size:16px;line-height:1.78;color:var(--text2);max-width:500px;margin-bottom:2.5rem;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:3rem;}
+.chip{padding:5px 14px;background:rgba(42,109,181,0.07);border:1px solid var(--border);border-radius:100px;font-family:var(--mono);font-size:11px;color:var(--blue2);}
+.hero-meta{display:flex;gap:3.5rem;padding-top:2.5rem;border-top:1px solid var(--borderc);}
+.hm{text-align:left;}
+.hm-n{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--text);line-height:1;}
+.hm-n em{color:var(--blue);font-style:normal;}
+.hm-l{font-size:12px;color:var(--text3);margin-top:3px;letter-spacing:.01em;}
+
+/* HERO RIGHT CARD */
+.hero-card{background:var(--white);border:1px solid var(--border);border-radius:24px;padding:2rem;box-shadow:var(--shadow2);}
+.hc-head{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text);margin-bottom:1.25rem;letter-spacing:.02em;}
+.hc-info{display:flex;flex-direction:column;gap:1px;background:var(--border2);border-radius:12px;overflow:hidden;margin-bottom:1.5rem;}
+.hc-row{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;background:var(--cream);transition:background .2s;}
+.hc-row:hover{background:var(--sky4);}
+.hc-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text4);font-weight:500;}
+.hc-val{font-size:13px;color:var(--text);}
+.hc-val a{color:var(--blue);text-decoration:none;}
+.hc-spec{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--text2);margin-bottom:.6rem;}
+.hc-skills{display:flex;flex-wrap:wrap;gap:6px;}
+.hcs{font-size:11px;padding:3px 10px;background:var(--sky4);border:1px solid var(--border);border-radius:100px;color:var(--blue2);font-family:var(--mono);}
+
+/* SECTION BASE */
+section{padding:6.5rem 3rem;}
+.cnt{max-width:1100px;margin:0 auto;}
+.divider{height:1px;background:var(--borderc);}
+.eye{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.75rem;}
+.sec-title{font-family:var(--serif);font-size:clamp(32px,4vw,50px);font-weight:700;letter-spacing:-0.01em;line-height:1.05;color:var(--text);margin-bottom:1rem;}
+.sec-sub{font-size:16px;line-height:1.72;color:var(--text2);max-width:580px;}
+
+/* BG VARIANTS */
+.bg-white{background:var(--white);}
+.bg-sky{background:linear-gradient(160deg,var(--sky4) 0%,var(--cream) 100%);}
+.bg-cream2{background:var(--cream2);}
+
+/* TILE */
+.tg{display:grid;gap:1px;background:var(--borderc);border-radius:18px;overflow:hidden;border:1px solid var(--borderc);}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.tile{background:var(--white);padding:2rem;transition:background .25s;}
+.tile:hover{background:var(--sky4);}
+.tile-sm{padding:1.4rem 1.6rem;}
+
+/* EXPERIENCE */
+.exp-stack{display:flex;flex-direction:column;gap:1px;background:var(--borderc);border-radius:20px;overflow:hidden;border:1px solid var(--borderc);margin-top:3.5rem;}
+.exp-card{background:var(--white);padding:2.25rem 2.5rem;transition:background .25s;}
+.exp-card:hover{background:var(--sky4);}
+.exp-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem;}
+.exp-role{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--text);margin-bottom:3px;letter-spacing:.01em;}
+.exp-co{font-size:13px;color:var(--blue);font-weight:500;}
+.exp-date{font-size:12px;font-family:var(--mono);color:var(--text3);text-align:right;}
+.exp-loc{font-size:12px;color:var(--text4);margin-top:2px;text-align:right;}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.bullets li{font-size:14px;line-height:1.72;color:var(--text2);padding-left:1.2rem;position:relative;}
+.bullets li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--blue);position:absolute;left:0;top:9px;}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3.5rem;}
+.proj-card{background:var(--white);border:1px solid var(--borderc);border-radius:20px;padding:2.25rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;}
+.proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);}
+.proj-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem;}
+.proj-name{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--text);margin-bottom:3px;letter-spacing:.01em;}
+.proj-type{font-size:12px;color:var(--text3);}
+.proj-wip{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;padding:3px 10px;border-radius:100px;background:rgba(196,122,26,0.10);border:1px solid rgba(196,122,26,0.22);color:var(--amber);}
+.proj-done{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;padding:3px 10px;border-radius:100px;background:rgba(42,122,74,0.08);border:1px solid rgba(42,122,74,0.2);color:var(--green);}
+.proj-dot{width:5px;height:5px;border-radius:50%;background:currentColor;}
+.proj-desc{font-size:14px;line-height:1.72;color:var(--text2);margin-bottom:1.25rem;}
+.proj-bullets{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:1.25rem;}
+.proj-bullets li{font-size:13px;line-height:1.68;color:var(--text2);padding-left:1.1rem;position:relative;}
+.proj-bullets li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--sky);position:absolute;left:0;top:8px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem;}
+.ptag{padding:4px 11px;background:var(--sky4);border:1px solid var(--border);border-radius:100px;font-family:var(--mono);font-size:10px;color:var(--blue2);}
+.proj-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500;border:1px solid var(--border);padding:6px 16px;border-radius:100px;background:var(--sky4);transition:all .2s;}
+.proj-link:hover{background:var(--sky3);border-color:var(--sky2);}
+
+/* UPCOMING PROJECT */
+.upcoming-card{background:linear-gradient(135deg,var(--cream2) 0%,var(--sky4) 100%);border:1px solid var(--border);border-radius:20px;padding:2.25rem;grid-column:span 2;box-shadow:var(--shadow);}
+.uc-badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;padding:4px 12px;border-radius:100px;background:rgba(42,109,181,0.10);border:1px solid rgba(42,109,181,0.2);color:var(--blue);margin-bottom:1rem;}
+.uc-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);animation:pulse 1.5s infinite;}
+
+/* SKILLS */
+.skill-block{margin-top:3.5rem;}
+.sk-cat{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--text2);margin-bottom:.75rem;margin-top:2rem;letter-spacing:.02em;}
+.sk-cat:first-child{margin-top:0;}
+.sk-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:.5rem;}
+.sk{padding:5px 13px;background:var(--white);border:1px solid var(--borderc);border-radius:100px;font-family:var(--mono);font-size:11px;color:var(--text2);transition:all .2s;}
+.sk:hover{background:var(--sky4);border-color:var(--border);}
+.sk.blue{background:var(--sky4);border-color:var(--border);color:var(--blue2);}
+.sk.teal{background:rgba(42,122,74,0.07);border-color:rgba(42,122,74,0.18);color:var(--green);}
+.sk.amber{background:rgba(196,122,26,0.07);border-color:rgba(196,122,26,0.18);color:var(--amber);}
+.sk.navy{background:rgba(13,61,122,0.07);border-color:rgba(13,61,122,0.16);color:var(--blue3);}
+
+/* EDUCATION */
+.edu-card{background:var(--white);border:1px solid var(--borderc);border-radius:18px;padding:2.25rem 2.5rem;margin-top:2rem;box-shadow:var(--shadow);transition:background .25s;}
+.edu-card:hover{background:var(--sky4);}
+.edu-school{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:.01em;}
+.edu-deg{font-size:15px;color:var(--text2);margin-bottom:1rem;}
+.edu-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.25rem;}
+.eb{font-size:11px;font-family:var(--mono);padding:4px 13px;border-radius:100px;}
+.eb-gold{background:rgba(184,137,42,0.10);border:1px solid rgba(184,137,42,0.22);color:var(--gold);}
+.eb-blue{background:var(--sky4);border:1px solid var(--border);color:var(--blue);}
+.courses-lbl{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--text4);margin-bottom:.6rem;}
+.courses{display:flex;flex-wrap:wrap;gap:6px;}
+.course{font-size:12px;padding:3px 10px;background:var(--cream2);border:1px solid var(--borderc);border-radius:6px;color:var(--text2);}
+
+/* CERTS */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--borderc);border-radius:14px;overflow:hidden;border:1px solid var(--borderc);margin-top:3rem;}
+.cert{background:var(--white);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:12px;transition:background .2s;}
+.cert:hover{background:var(--sky4);}
+.cert-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.cib{background:var(--sky4);}
+.cig{background:rgba(42,122,74,0.08);}
+.cio{background:rgba(196,122,26,0.08);}
+.cert-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.cert-by{font-size:11px;color:var(--text4);}
+
+/* LANG */
+.lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--borderc);border-radius:14px;overflow:hidden;border:1px solid var(--borderc);margin-top:1.5rem;}
+.lang-tile{background:var(--white);padding:1.1rem 1.3rem;transition:background .2s;}
+.lang-tile:hover{background:var(--sky4);}
+.lang-name{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.lang-lvl{font-size:11px;color:var(--text4);}
+
+/* CONTACT */
+.contact-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--borderc);border-radius:18px;overflow:hidden;border:1px solid var(--borderc);margin-top:3.5rem;}
+.ct{background:var(--white);padding:2rem;text-align:center;transition:background .25s;}
+.ct:hover{background:var(--sky4);}
+.ct-icon{font-size:22px;margin-bottom:.6rem;}
+.ct-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text4);margin-bottom:5px;font-weight:500;}
+.ct-val{font-size:13px;color:var(--blue);}
+.ct-val a{color:var(--blue);text-decoration:none;}
+
+/* VOLUNTEER */
+.vol-card{background:var(--white);border:1px solid var(--borderc);border-radius:16px;padding:2.25rem 2.5rem;margin-top:1.5rem;transition:background .25s;box-shadow:var(--shadow3);}
+.vol-card:hover{background:var(--sky4);}
+.vol-role{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.vol-org{font-size:13px;color:var(--blue);margin-bottom:4px;}
+.vol-date{font-size:12px;font-family:var(--mono);color:var(--text4);margin-bottom:1rem;}
+.vbullets{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.vbullets li{font-size:14px;line-height:1.68;color:var(--text2);padding-left:1.1rem;position:relative;}
+.vbullets li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--sky);position:absolute;left:0;top:8px;}
+
+footer{padding:3rem;border-top:1px solid var(--borderc);background:var(--cream2);text-align:center;}
+.foot-name{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--text);margin-bottom:5px;}
+.foot-name em{color:var(--blue);font-style:italic;}
+.foot-sub{font-size:13px;color:var(--text3);}
+
+.fi{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+.fi.vis{opacity:1;transform:none;}
+
+@media(max-width:900px){
+  nav{padding:0 1.25rem;}.nav-links{display:none;}
+  section{padding:5rem 1.25rem;}
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-card{display:none;}
+  .g2,.g3,.g4,.proj-grid,.cert-grid,.lang-grid,.contact-row{grid-template-columns:1fr;}
+  .upcoming-card{grid-column:span 1;}
+  .hero-meta{flex-wrap:wrap;gap:2rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-monogram">SP</div>
+    <div class="nav-name">Sharad Patel</div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="mailto:sharadpatel1171@gmail.com">Get in touch ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco"><div class="hero-circle1"></div><div class="hero-circle2"></div><div class="hero-lines"></div></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Graduating May 2026 · Open to Full-Time Opportunities</div>
+      <h1 class="hero-name">Sharad<br><em>Patel</em></h1>
+      <p class="hero-role">Computer Science · Cybersecurity · Cloud & DevOps</p>
+      <p class="hero-desc">Rutgers University CS graduate with a specialty in cybersecurity, distributed systems, and backend engineering. Currently building an Intrusion Detection System alongside production-grade Java and microservices projects.</p>
+      <div class="hero-chips">
+        <span class="chip">Java</span><span class="chip">Python</span><span class="chip">Spring Boot</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">PostgreSQL</span><span class="chip">Linux</span><span class="chip">Cybersecurity</span>
+      </div>
+      <div class="hero-meta">
+        <div class="hm"><div class="hm-n"><em>3</em>+</div><div class="hm-l">Years experience</div></div>
+        <div class="hm"><div class="hm-n"><em>3</em></div><div class="hm-l">Certifications</div></div>
+        <div class="hm"><div class="hm-n"><em>4</em></div><div class="hm-l">Languages spoken</div></div>
+        <div class="hm"><div class="hm-n"><em>2</em></div><div class="hm-l">Live projects</div></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hc-head">At a glance</div>
+      <div class="hc-info">
+        <div class="hc-row"><span class="hc-lbl">Location</span><span class="hc-val">East Windsor, NJ</span></div>
+        <div class="hc-row"><span class="hc-lbl">University</span><span class="hc-val">Rutgers University</span></div>
+        <div class="hc-row"><span class="hc-lbl">Degree</span><span class="hc-val">B.S. Computer Science</span></div>
+        <div class="hc-row"><span class="hc-lbl">Graduating</span><span class="hc-val">May 2026</span></div>
+        <div class="hc-row"><span class="hc-lbl">Honors</span><span class="hc-val">Dean's List 2022–2025</span></div>
+        <div class="hc-row"><span class="hc-lbl">Status</span><span class="hc-val">US Citizen</span></div>
+        <div class="hc-row"><span class="hc-lbl">Email</span><span class="hc-val"><a href="mailto:sharadpatel1171@gmail.com">sharadpatel1171@gmail.com</a></span></div>
+        <div class="hc-row"><span class="hc-lbl">LinkedIn</span><span class="hc-val"><a href="https://linkedin.com/in/psharad23" target="_blank">linkedin.com/in/psharad23</a></span></div>
+      </div>
+      <div class="hc-spec">Specialty</div>
+      <div class="hc-skills">
+        <span class="hcs">Cybersecurity</span>
+        <span class="hcs">Intrusion Detection</span>
+        <span class="hcs">Cloud / AWS</span>
+        <span class="hcs">Distributed Systems</span>
+        <span class="hcs">Backend Engineering</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<div class="bg-sky" id="projects">
+<section><div class="cnt">
+  <div class="eye fi">Projects</div>
+  <h2 class="sec-title fi">Built from scratch.<br>Just to learn.</h2>
+  <p class="sec-sub fi">Self-initiated engineering projects built to go deep on real-world concepts — microservices, OOP, distributed systems, and cybersecurity.</p>
+
+  <div class="proj-grid fi">
+
+    <div class="proj-card">
+      <div class="proj-card-top">
+        <div>
+          <div class="proj-name">BankEdge</div>
+          <div class="proj-type">Microservices Banking Platform · Nov 2024 – Feb 2025</div>
+        </div>
+        <span class="proj-done"><span class="proj-dot"></span>Complete</span>
+      </div>
+      <p class="proj-desc">5 connected Spring Boot microservices with PostgreSQL-backed REST APIs, Docker containerization, and full local deployment via docker-compose — built entirely from scratch.</p>
+      <ul class="proj-bullets">
+        <li>Built 5 connected Spring Boot microservices in Java with PostgreSQL-backed REST APIs, containerized using Docker and Docker Compose, and managed builds with Gradle.</li>
+        <li>Developed 12+ CRUD endpoints across account and transaction services, debugged cross-service failures via Postman and log analysis, and documented all API contracts.</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="ptag">Java</span><span class="ptag">Spring Boot</span><span class="ptag">Docker</span><span class="ptag">PostgreSQL</span><span class="ptag">REST APIs</span><span class="ptag">Gradle</span><span class="ptag">Git</span>
+      </div>
+      <a class="proj-link" href="https://psharad10.github.io/BankEdge-Microservices-Banking-Platform/" target="_blank">View Project ↗</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-card-top">
+        <div>
+          <div class="proj-name">Bank Account System</div>
+          <div class="proj-type">Java OOP Application · Feb 2026 – Present</div>
+        </div>
+        <span class="proj-wip"><span class="proj-dot"></span>In Progress</span>
+      </div>
+      <p class="proj-desc">A Java banking application built to sharpen OOP fundamentals — authentication, account management, transaction logic, custom exception handling, and TDD-style unit testing.</p>
+      <ul class="proj-bullets">
+        <li>Currently building with OOP design, implementing authentication, account management, and input validation — transaction logic and custom exceptions actively in progress since Feb 2026.</li>
+        <li>Writing JUnit test cases module-by-module following TDD principles — Auth and Account tests passing, targeting 80%+ coverage.</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="ptag">Java</span><span class="ptag">OOP</span><span class="ptag">JUnit</span><span class="ptag">TDD</span><span class="ptag">Exception Handling</span><span class="ptag">Git</span>
+      </div>
+      <a class="proj-link" href="https://psharad10.github.io/Bank-Account-Management-System/" target="_blank">View Project ↗</a>
+    </div>
+
+    <div class="upcoming-card">
+      <div class="uc-badge"><span class="uc-badge-dot"></span>In Progress · Active Research</div>
+      <div class="proj-name" style="font-family:var(--serif);font-size:22px;font-weight:700;color:var(--text);margin-bottom:.4rem;">Network Intrusion Detection System</div>
+      <div class="proj-type" style="font-size:13px;color:var(--text3);margin-bottom:1rem;">Cybersecurity · Python · Machine Learning · Deep Learning · CICIDS2017</div>
+      <p style="font-size:15px;line-height:1.72;color:var(--text2);max-width:800px;margin-bottom:1.25rem;">Exploring network intrusion detection using the CICIDS2017 dataset — comparing classical machine learning models against a sequential deep learning model (LSTM) to detect malicious traffic. The project spans binary classification, multi-file generalization, and multiclass attack-type classification across Web Attacks, PortScan, and DDoS traffic.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--borderc);border-radius:12px;overflow:hidden;border:1px solid var(--borderc);margin-bottom:1.25rem;">
+        <div style="background:var(--cream);padding:1.1rem 1.25rem;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Dataset</div>
+          <div style="font-size:14px;font-weight:500;color:var(--text);">CICIDS2017</div>
+        </div>
+        <div style="background:var(--cream);padding:1.1rem 1.25rem;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Best Model</div>
+          <div style="font-size:14px;font-weight:500;color:var(--green);">Random Forest</div>
+        </div>
+        <div style="background:var(--cream);padding:1.1rem 1.25rem;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Deep Learning</div>
+          <div style="font-size:14px;font-weight:500;color:var(--blue);">LSTM Baseline</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;">
+        <div style="background:var(--sky4);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;">
+          <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:.5rem;">Experiments Completed</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:5px;">
+            <li style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:7px;"><span style="color:var(--green);font-weight:600;">✓</span> Binary classification — single web-attacks file</li>
+            <li style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:7px;"><span style="color:var(--green);font-weight:600;">✓</span> Multi-file binary study — Web Attacks, PortScan, DDoS</li>
+            <li style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:7px;"><span style="color:var(--green);font-weight:600;">✓</span> Cross-file generalization experiment</li>
+            <li style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:7px;"><span style="color:var(--amber);font-weight:600;">⟳</span> Multiclass — Brute Force, SQL Injection, XSS</li>
+          </ul>
+        </div>
+        <div style="background:var(--cream2);border:1px solid var(--borderc);border-radius:10px;padding:1rem 1.25rem;">
+          <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:.5rem;">Key Findings So Far</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:5px;">
+            <li style="font-size:13px;color:var(--text2);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--blue);display:block;"></span>Random Forest gave best precision, recall & FP control</li>
+            <li style="font-size:13px;color:var(--text2);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--blue);display:block;"></span>LSTM worked as sequence baseline but didn't outperform RF</li>
+            <li style="font-size:13px;color:var(--text2);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--amber);display:block;"></span>Cross-file performance dropped sharply — random splits ≠ generalization</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="proj-tags">
+        <span class="ptag">Python</span><span class="ptag">Machine Learning</span><span class="ptag">Random Forest</span><span class="ptag">LSTM</span><span class="ptag">Deep Learning</span><span class="ptag">CICIDS2017</span><span class="ptag">Binary Classification</span><span class="ptag">Multiclass</span><span class="ptag">Network Security</span><span class="ptag">Intrusion Detection</span>
+      </div>
+    </div>
+
+  </div>
+</div></section>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<div class="bg-white" id="experience">
+<section><div class="cnt">
+  <div class="eye fi">Work Experience</div>
+  <h2 class="sec-title fi">Where I've made<br>an impact.</h2>
+
+  <div class="exp-stack fi">
+
+    <div class="exp-card">
+      <div class="exp-head">
+        <div><div class="exp-role">IT Operations Support Assistant</div><div class="exp-co">Amazon Inc.</div></div>
+        <div><div class="exp-date">November 2023 – Present</div><div class="exp-loc">Robbinsville, NJ</div></div>
+      </div>
+      <ul class="bullets">
+        <li>Managed 25–40 weekly IT intake and incident requests using ServiceNow and Jira, performing triage, documenting requirements, and coordinating with IT, operations, and business stakeholders to maintain system uptime.</li>
+        <li>Acted as cross-functional liaison between IT technicians, operations managers, and associates, supporting system deployments, workflow changes, and technical issue resolution — improving response time by 15%.</li>
+        <li>Led documentation and process improvement initiatives, creating 15+ SOPs and knowledge base articles, reducing repeat IT incidents by 20% and improving onboarding efficiency.</li>
+        <li>Coordinated IT projects and device deployments, tracking timelines, risks, and deliverables, and developed Excel KPI dashboards and status reports for governance reporting and decision-making.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-head">
+        <div><div class="exp-role">IT Support Technician Intern</div><div class="exp-co">MasTec Professional Services</div></div>
+        <div><div class="exp-date">June 2025 – August 2025</div><div class="exp-loc">Blue Bell, PA</div></div>
+      </div>
+      <ul class="bullets">
+        <li>Led IT support and technical troubleshooting for field systems, workstations, and network equipment across 10+ project locations, resolving technical issues and improving system uptime and operational continuity.</li>
+        <li>Managed and maintained 100+ infrastructure, network, and asset records, improving documentation accuracy and asset tracking using Excel and GIS-based systems.</li>
+        <li>Supported system deployments, workstation setup, and network equipment installation, coordinating with engineering, operations, and project teams to ensure timely project execution.</li>
+        <li>Assisted with project tracking, documentation updates, and reporting dashboards supporting asset management and operational reporting used for project planning and decision-making.</li>
+      </ul>
+    </div>
+
+  </div>
+</div></section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<div class="bg-sky" id="skills">
+<section><div class="cnt">
+  <div class="eye fi">Skills</div>
+  <h2 class="sec-title fi">What I work with.</h2>
+
+  <div class="skill-block fi">
+    <div class="sk-cat">Programming & Development</div>
+    <div class="sk-pills">
+      <span class="sk blue">Java</span><span class="sk blue">Python</span><span class="sk blue">SQL</span><span class="sk blue">Spring Boot</span><span class="sk blue">REST APIs</span><span class="sk blue">Microservices</span><span class="sk blue">OOP</span><span class="sk blue">Data Structures</span><span class="sk blue">JUnit</span><span class="sk blue">TDD</span><span class="sk blue">Git</span><span class="sk blue">Gradle</span><span class="sk blue">Postman</span>
+    </div>
+    <div class="sk-cat">Cybersecurity & Networking</div>
+    <div class="sk-pills">
+      <span class="sk navy">Cybersecurity</span><span class="sk navy">Intrusion Detection</span><span class="sk navy">Computer Security</span><span class="sk navy">Computer Networks</span><span class="sk navy">Network Troubleshooting</span><span class="sk navy">Linux</span><span class="sk navy">CCNA (In Progress)</span>
+    </div>
+    <div class="sk-cat">Cloud, DevOps & Systems</div>
+    <div class="sk-pills">
+      <span class="sk teal">Docker</span><span class="sk teal">Docker Compose</span><span class="sk teal">AWS</span><span class="sk teal">Kubernetes</span><span class="sk teal">CI/CD</span><span class="sk teal">Jenkins</span><span class="sk teal">Distributed Systems</span><span class="sk teal">Cloud Computing</span><span class="sk teal">Containerization</span>
+    </div>
+    <div class="sk-cat">Data, IT & Project Tools</div>
+    <div class="sk-pills">
+      <span class="sk amber">PostgreSQL</span><span class="sk amber">Excel</span><span class="sk amber">Tableau</span><span class="sk amber">ServiceNow</span><span class="sk amber">Jira</span><span class="sk amber">Confluence</span><span class="sk amber">Agile</span><span class="sk amber">KPI Reporting</span><span class="sk amber">SDLC</span><span class="sk amber">UAT</span><span class="sk amber">Project Coordination</span>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem;" class="fi">
+    <div class="eye">Languages</div>
+    <div class="lang-grid">
+      <div class="lang-tile"><div class="lang-name">English</div><div class="lang-lvl">Fluent</div></div>
+      <div class="lang-tile"><div class="lang-name">Gujarati</div><div class="lang-lvl">Fluent</div></div>
+      <div class="lang-tile"><div class="lang-name">Hindi</div><div class="lang-lvl">Fluent</div></div>
+      <div class="lang-tile"><div class="lang-name">Spanish</div><div class="lang-lvl">Conversational</div></div>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<div class="bg-white" id="education">
+<section><div class="cnt">
+  <div class="eye fi">Education</div>
+  <h2 class="sec-title fi">Academic foundation.</h2>
+
+  <div class="edu-card fi">
+    <div class="edu-school">Rutgers University, School of Arts and Sciences</div>
+    <div class="edu-deg">Bachelor of Science in Computer Science · Glassboro, NJ</div>
+    <div class="edu-badges">
+      <span class="eb eb-gold">Dean's List Fall 2022 – Fall 2025</span>
+      <span class="eb eb-blue">September 2022 – May 2026</span>
+      <span class="eb eb-blue">Expected Graduation: May 2026</span>
+    </div>
+    <div class="courses-lbl">Relevant Coursework</div>
+    <div class="courses">
+      <span class="course">Data Structures & Algorithms</span>
+      <span class="course">Computer Security</span>
+      <span class="course">Operating Systems</span>
+      <span class="course">Database Systems</span>
+      <span class="course">Computer Networks</span>
+      <span class="course">Distributed Systems</span>
+      <span class="course">Web Applications Development</span>
+      <span class="course">Cloud Computing</span>
+      <span class="course">Artificial Intelligence</span>
+      <span class="course">Machine Learning</span>
+    </div>
+  </div>
+
+  <div style="margin-top:3.5rem;" class="fi">
+    <div class="eye">Certifications</div>
+    <div class="cert-grid" style="margin-top:1.5rem;grid-template-columns:1fr 1fr;">
+      <div class="cert"><div class="cert-ico cio">🌐</div><div><div class="cert-name">Cisco Certified Network Associate (CCNA)</div><div class="cert-by">Cisco · In Progress</div></div></div>
+      <div class="cert"><div class="cert-ico cib">🔬</div><div><div class="cert-name">IBM Data Engineering Professional Certificate</div><div class="cert-by">IBM</div></div></div>
+      <div class="cert"><div class="cert-ico cig">☁️</div><div><div class="cert-name">AWS Certified Cloud Practitioner</div><div class="cert-by">Amazon Web Services</div></div></div>
+      <div class="cert"><div class="cert-ico" style="background:rgba(220,50,50,0.10);">🔐</div><div><div class="cert-name">CompTIA Security+</div><div class="cert-by">CompTIA</div></div></div>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div class="divider"></div>
+
+<!-- VOLUNTEER -->
+<div class="bg-cream2">
+<section><div class="cnt">
+  <div class="eye fi">Volunteer & Leadership</div>
+  <h2 class="sec-title fi">Giving back at scale.</h2>
+
+  <div class="vol-card fi">
+    <div class="vol-role">IT Operations & Project Lead — Swaminarayan Akshardham Construction</div>
+    <div class="vol-org">BAPS Shri Swaminarayan Sanstha</div>
+    <div class="vol-date">June 2018 – Present · Robbinsville, NJ</div>
+    <ul class="vbullets">
+      <li>Took a career break (Jan 2023 – Oct 2023) to lead full-time contributions to the construction of Swaminarayan Akshardham.</li>
+      <li>Led IT operations, network setup, and KPI dashboard reporting using SQL, Excel, and Tableau, improving tracking efficiency by 25%.</li>
+      <li>Managed 10–16 team members across a $110K+ project, coordinating timelines and cross-functional operations — improving workflow efficiency by 20%.</li>
+      <li>Led volunteers and coordinated events serving 100+ participants, managing logistics and resolving live issues in fast-paced environments.</li>
+    </ul>
+  </div>
+
+  <div class="vol-card fi">
+    <div class="vol-role">Technical Lead</div>
+    <div class="vol-org">RUSEC Security Club</div>
+    <div class="vol-date">January 2025 – Present · New Brunswick, NJ</div>
+    <ul class="vbullets">
+      <li>Led Linux, networking, and system security labs, guiding peers through system troubleshooting and secure system practices.</li>
+      <li>Organized team security and systems projects, supporting technical documentation, troubleshooting workflows, and collaborative problem-solving.</li>
+    </ul>
+  </div>
+</div></section>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<div class="bg-sky" id="contact">
+<section><div class="cnt">
+  <div class="eye fi">Contact</div>
+  <h2 class="sec-title fi">Let's connect.</h2>
+  <p class="sec-sub fi">Open to full-time roles in cybersecurity, software engineering, cloud, and IT. Based in NJ, available immediately.</p>
+
+  <div class="contact-row fi">
+    <div class="ct"><div class="ct-icon">✉️</div><div class="ct-lbl">Email</div><div class="ct-val"><a href="mailto:sharadpatel1171@gmail.com">sharadpatel1171@gmail.com</a></div></div>
+    <div class="ct"><div class="ct-icon">📞</div><div class="ct-lbl">Phone</div><div class="ct-val">(609) 582-1965</div></div>
+    <div class="ct"><div class="ct-icon">💼</div><div class="ct-lbl">LinkedIn</div><div class="ct-val"><a href="https://linkedin.com/in/psharad23" target="_blank">linkedin.com/in/psharad23</a></div></div>
+    <div class="ct"><div class="ct-icon">📍</div><div class="ct-lbl">Location</div><div class="ct-val">East Windsor, NJ · US Citizen</div></div>
+  </div>
+</div></section>
+</div>
+
+<div class="divider"></div>
+
+<footer>
+  <div class="foot-name">Sharad <em>Patel</em></div>
+  <div class="foot-sub">B.S. Computer Science · Rutgers University · Expected May 2026 · Cybersecurity Specialist</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:0.07});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
